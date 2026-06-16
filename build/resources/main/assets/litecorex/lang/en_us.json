@@ -23,4 +23,9 @@
   "screen.litecorex.max_fps_unlimited": "Unlimited",
   "screen.litecorex.apply_preset": "Apply Max FPS",
   "screen.litecorex.open_hint": "Open with O or /litecorex"
+  ,
+  "screen.litecorex.render_hacks": "Render Hacks",
+  "screen.litecorex.language.en": "English",
+  "screen.litecorex.language.ru": "Russian",
+  "screen.litecorex.language.system": "System"
 }

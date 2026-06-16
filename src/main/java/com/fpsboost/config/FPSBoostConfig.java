@@ -24,6 +24,13 @@ public final class FPSBoostConfig {
     private final FeatureConfig renderHacks = new FeatureConfig(true, OptimizationLevel.MEDIUM);
     private PerformanceProfile profile = PerformanceProfile.BALANCED;
     private int maxFps = 0;
+    private Language language = Language.SYSTEM;
+
+    public enum Language {
+        SYSTEM,
+        EN,
+        RU
+    }
 
     private FPSBoostConfig(Path path) {
         this.path = path;
@@ -66,6 +73,14 @@ public final class FPSBoostConfig {
 
     public PerformanceProfile profile() {
         return profile;
+    }
+
+    public Language language() {
+        return language;
+    }
+
+    public void setLanguage(Language language) {
+        this.language = language == null ? Language.SYSTEM : language;
     }
 
     public int maxFps() {
@@ -159,6 +174,7 @@ public final class FPSBoostConfig {
             readFeature(properties, "render", renderOptimization);
             readFeature(properties, "render_hacks", renderHacks);
             profile = readProfile(properties.getProperty("profile"), profile);
+            language = readLanguage(properties.getProperty("language"), language);
             maxFps = readMaxFps(properties.getProperty("max_fps"), maxFps);
             if (profile != PerformanceProfile.CUSTOM) {
                 applyProfile(profile);
@@ -177,6 +193,7 @@ public final class FPSBoostConfig {
         writeFeature(properties, "client", clientOptimization);
         writeFeature(properties, "render", renderOptimization);
         writeFeature(properties, "render_hacks", renderHacks);
+        properties.setProperty("language", language.name());
         properties.setProperty("profile", profile.name());
         properties.setProperty("max_fps", Integer.toString(maxFps));
 
@@ -220,6 +237,15 @@ public final class FPSBoostConfig {
         try {
             return PerformanceProfile.valueOf(value.trim().toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException exception) {
+            return fallback;
+        }
+    }
+
+    private static Language readLanguage(String value, Language fallback) {
+        if (value == null) return fallback;
+        try {
+            return Language.valueOf(value.trim().toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException ex) {
             return fallback;
         }
     }

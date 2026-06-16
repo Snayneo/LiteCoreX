@@ -7,6 +7,7 @@ import com.fpsboost.optimization.client.ClientOptimizationManager;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import com.fpsboost.config.FPSBoostConfig;
 import net.minecraft.text.Text;
 
 public final class FPSBoostConfigScreen extends Screen {
@@ -56,7 +57,7 @@ public final class FPSBoostConfigScreen extends Screen {
         });
 
         // Быстро применить профиль Max FPS
-        addCenteredButton(Text.translatable("screen.litecorex.apply_preset"), button -> {
+        addCenteredButton(TranslationManager.trans("screen.litecorex.apply_preset"), button -> {
             FPSBoost.config().applyMaxFpsPreset();
             FPSBoost.saveConfig();
             ClientOptimizationManager.forceApplyVanillaOptions(client);
@@ -71,6 +72,19 @@ public final class FPSBoostConfigScreen extends Screen {
         addFeatureToList("screen.litecorex.client", FPSBoost.config().clientOptimization());
         addFeatureToList("screen.litecorex.render", FPSBoost.config().renderOptimization());
         addFeatureToList("screen.litecorex.render_hacks", FPSBoost.config().renderHacks());
+
+        // Язык модификатора
+        addCenteredButton(languageText(FPSBoost.config().language()), button -> {
+            FPSBoostConfig.Language next;
+            switch (FPSBoost.config().language()) {
+                case SYSTEM -> next = FPSBoostConfig.Language.EN;
+                case EN -> next = FPSBoostConfig.Language.RU;
+                default -> next = FPSBoostConfig.Language.SYSTEM;
+            }
+            FPSBoost.config().setLanguage(next);
+            FPSBoost.saveConfig();
+            this.clearAndInit();
+        });
 
         // Кнопки управления внизу
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
@@ -130,21 +144,36 @@ public final class FPSBoostConfigScreen extends Screen {
     }
 
     private static Text toggleText(FeatureConfig feature) {
-        return Text.translatable(feature.enabled() ? "screen.litecorex.enabled" : "screen.litecorex.disabled");
+        return TranslationManager.trans(feature.enabled() ? "screen.litecorex.enabled" : "screen.litecorex.disabled");
     }
 
     private static Text levelText(FeatureConfig feature) {
-        return Text.translatable("screen.litecorex.level", Text.literal(feature.level().name()));
+        String lv = feature.level().name();
+        return TranslationManager.trans("screen.litecorex.level", lv);
     }
 
     private static Text profileText(PerformanceProfile profile) {
-        return Text.translatable("screen.litecorex.profile_value", Text.translatable("screen.litecorex.profile." + profile.name().toLowerCase()));
+        return TranslationManager.trans("screen.litecorex.profile_value", TranslationManager.trans("screen.litecorex.profile." + profile.name().toLowerCase()).getString());
     }
 
     private static Text maxFpsText(int value) {
         if (value <= 0) {
-            return Text.translatable("screen.litecorex.max_fps_value", Text.translatable("screen.litecorex.max_fps_unlimited"));
+            return TranslationManager.trans("screen.litecorex.max_fps_value", TranslationManager.trans("screen.litecorex.max_fps_unlimited").getString());
         }
-        return Text.translatable("screen.litecorex.max_fps_value", Text.literal(Integer.toString(value))).append(Text.translatable(" ")).append(Text.translatable("screen.litecorex.max_fps"));
+        return TranslationManager.trans("screen.litecorex.max_fps_value", Integer.toString(value)).append(Text.literal(" ")).append(TranslationManager.trans("screen.litecorex.max_fps"));
+    }
+
+    private static Text languageText(FPSBoostConfig.Language language) {
+        switch (language) {
+            case EN -> {
+                return TranslationManager.trans("screen.litecorex.language.en", "English");
+            }
+            case RU -> {
+                return TranslationManager.trans("screen.litecorex.language.ru", "Русский");
+            }
+            default -> {
+                return TranslationManager.trans("screen.litecorex.language.system", "System");
+            }
+        }
     }
 }

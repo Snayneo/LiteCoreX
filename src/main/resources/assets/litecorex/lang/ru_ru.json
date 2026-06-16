@@ -10,6 +10,9 @@
   "screen.litecorex.client": "Оптимизация клиента",
   "screen.litecorex.render": "Оптимизация рендера",
   "screen.litecorex.render_hacks": "Хаки рендера",
+  "screen.litecorex.language.en": "Английский",
+  "screen.litecorex.language.ru": "Русский",
+  "screen.litecorex.language.system": "Система"
   "screen.litecorex.enabled": "ВКЛ",
   "screen.litecorex.disabled": "ВЫКЛ",
   "screen.litecorex.level": "%s",
