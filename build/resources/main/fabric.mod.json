@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "litecorex",
+	"version": "1.0.0",
+	"name": "LiteCoreX",
+	"description": "LiteCoreX — настраиваемый мод оптимизации для повышения стабильного FPS: пресеты производительности, тонкая настройка рендера, ограничение FPS и исправления рендер-узких мест.",
+	"authors": [
+		"LiteCoreX"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/"
+	},
+	"license": "MIT",
+	"icon": "assets/litecorex/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.fpsboost.FPSBoost"
+		],
+		"client": [
+			"com.fpsboost.FPSBoostClient"
+		]
+	},
+	"mixins": [
+		"litecorex.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
